@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+   font-family: "Inter", sans-serif;
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+ }
+
+ :root {
+   --color-primary: #5C56E1;
+   --color-primary-dark: #5b21b6;
+   --color-accent: #8B5CF6;
+   --color-card: #FFFFFF;
+   --color-input: #F1F1FF;
+   --color-text: #09090E;
+   --color-placeholder: #5C5A87;
+   --color-border: #D4D4ED;
+   --color-gradient: linear-gradient(135deg, #5C56E1, #8B5CF6);
+ }
+ 
+ 
+ body {
+   background: linear-gradient(135deg, #E9E9FF, #C8C7FF);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   min-height: 100dvh;
+   color: var(--color-text);
+ }
+
+.container {
+   width: 900px;
+   padding: 32px;
+   border-radius: 23px;
+   overflow: hidden;
+   background-color: var(--color-card);
+   box-shadow: 0 10px 20px 0 rgba(0, 0, 0, 0.1);
+   max-width: 400px;
+   padding: 20px;
+}
+
+.container::before{
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: var(--color-gradient);
+   clip-path: circle(20% at 90% 10%);
+   border-radius: 23px;
+   z-index: -1;
+}
+
+.header {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 20px; 
+}
+
+.header .logo-wrapper{
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.header .logo-wrapper .logo{
+   width: 40px;
+   height: 40px;
+   display: flex;
+   color: dark;
+   border-radius: 50%;
+   font-size: 1.35rem;
+   font-weight: bold;
+   flex-shrink: 0;
+   align-items: center;
+   justify-content: center;
+   background-color: var(--color-primary-dark);
+}
+
+.header.logo-wrapper h1{
+   font-size: 1.9rem;
+   font-weight: 700;
+   color: var(--color-text);
+}
+
+.header .theme-toggle{
+   height: 43px;
+   width: 43px;
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: var(--color-input);
+   cursor: pointer;
+   transition: all 0.3s ease;
+   font-size: 1.05rem;
+   color: var(--color-placeholder);
+   border: 1px solid var(--color-border); 
+}
+
+.header.theme-toggle:hover{
+   color: var(--color-primary);
+   transform: translateY(-2px);
+   box-shadow: 0 4px 6px --1px rgba(0, 0, 0, 0.1);
+}
+
+.main-content{
+    margin: 35px 0 5px;   
+}
+
+.main-content .prompt-container{
+   width: 100%;
+   position: relative;
+   margin-bottom: 20px;
+}
+
+.prompt-container .prompt-input{
+   width: 100%;
+   resize: vertical;
+   line-height: 1.6;
+   font-size: 1.05rem;
+   min-height: 120px;
+   color: var(--color-text);
+   border-radius: 15px;
+   border: 1px solid var(--color-border);
+   background: var(--color-input);
+   padding: 16px 20px;
+   transition: all 0.3s ease;
+}
+
+.prompt-container .prompt-input::placeholder{
+   color: var(--color-placeholder);
+   opacity: 0.8;
+   font-size: 1.05rem;
+   font-weight: 400;
+}
+
+.prompt-container.prompt-input:focus{
+   outline: none;
+   border-color: var(--color-accent);
+   box-shadow: 0 0 4px rgba(139, 92, 246, 0.15);
+}
+
+.prompt-container.prompt-btn{
+   position:absolute;
+   right: 15px;
+   width: 35px;
+   height: 35px;
+   border-radius: 15px;
+   border: none;
+   outline: none;
+   background: var(--color-gradient);
+}
+
+
+
