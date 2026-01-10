@@ -2,7 +2,6 @@
 
 A professional, modern web application for generating AI images. Built with HTML5, CSS3, and Vanilla JavaScript.
 
-![Project Preview](https://via.placeholder.com/800x400?text=AI+Image+Generator+Preview)
 
 ## ✨ Features
 
@@ -26,12 +25,6 @@ A professional, modern web application for generating AI images. Built with HTML
 -   **HTML5** (Semantic structure)
 -   **CSS3** (Variables, Flexbox/Grid, Animations)
 -   **JavaScript** (ES6+, DOM Manipulation)
-
-## 🔮 Future Improvements
-
--   Integrate real backend API (OpenAI DALL-E 3 or Stability AI).
--   Add "History" feature to save generated images locally.
--   Implement user authentication.
 
 ---
 
