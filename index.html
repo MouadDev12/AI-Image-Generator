@@ -4,11 +4,12 @@
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>AI Image Generator</title>
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+   <!-- ... existing code ... -->
+   <!-- Updated Font Awesome for better compatibility -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
    <div class="container">
       <header class="header">
          <div class="logo-wrapper">
@@ -18,59 +19,77 @@
             <h1 class="logo-title">AI Image Generator</h1>
          </div>
 
-      <button class="theme-toggle">
-         <i class="fa-solid fa-moon"></i>
-      </button>
+         <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+         </button>
       </header>
 
-   <div class="main-content">
-      <form action="#" class="prompt-form">
-          <div class="prompt-container">
-            <textarea class="prompt-input" placeholder="Describe tour imagination in detail..."></textarea>
-      
-            <button type="button" class="prompt-btn">
-               <i class="fa-solid fa-dice"></i>
-            </button>
-          </div>
+      <div class="main-content">
+         <form action="#" class="prompt-form" id="prompt-form">
+            <div class="prompt-container">
+               <!-- Fixed typo and added id/name/aria -->
+               <textarea
+                  id="prompt"
+                  name="prompt"
+                  class="prompt-input"
+                  placeholder="Describe your imagination in detail..."
+                  rows="3"
+                  aria-label="Prompt"
+                  required
+               ></textarea>
 
-          <div class="prompt-actions">
-            <div class="select-wrapper">
-               <select class="custom-select" required>
-                  <option value="" selected disabled>Select Model</option>
-                  <option value="black-forest-labs/FLUX.1-dev" >FLUX.1-dev</option>
-                  <option value="black-forest-labs/FLUX.1-schnell">FLUX.1-schnell</option>
-                  <option value="stabilityai/stable-diffusion-xl">stable-diffusion-XL</option>
-                  <option value="runwayml/stable-diffusion-v1-5">stable-diffusion-v1.5</option>
-                  <option value="prompthero/openjourney">openjourney</option>
-               </select>
-            </div> 
-            
-            <div class="select-wrapper">
-               <select class="custom-select" required>
-                  <option value="" selected disabled>Image Count</option>
-                  <option value="1" >1 Image</option>
-                  <option value="2">2 Image</option>
-                  <option value="3">3 Image</option>
-                  <option value="4">4 Image</option>
-               </select>
-            </div> 
+               <button type="button" class="prompt-btn" id="random-prompt-btn" aria-label="Random prompt">
+                  <i class="fa-solid fa-dice"></i>
+               </button>
+            </div>
 
-            <div class="select-wrapper">
-               <select class="custom-select" required>
-                  <option value="" selected disabled>Aspect Ratio</option>
-                  <option value="1/1" >Square (1:1)</option>
-                  <option value="16/9">Landscape (16:9)</option>
-                  <option value="9/16">Portrait (9:16)</option>
-               </select>
-            </div> 
+            <div class="prompt-actions">
+               <div class="select-wrapper">
+                  <select class="custom-select" id="model-select" name="model" required aria-label="Select Model">
+                     <option value="" selected disabled>Select Model</option>
+                     <option value="black-forest-labs/FLUX.1-dev">FLUX.1-dev</option>
+                     <option value="black-forest-labs/FLUX.1-schnell">FLUX.1-schnell</option>
+                     <option value="stabilityai/stable-diffusion-xl">stable-diffusion-XL</option>
+                     <option value="runwayml/stable-diffusion-v1-5">stable-diffusion-v1.5</option>
+                     <option value="prompthero/openjourney">openjourney</option>
+                  </select>
+               </div> 
 
-             <button type="submit" class="generate-btn">
-               <i class="fa-solid fa-wand-magic-sparkles"></i>
-               <span>Generate</span>
-             </button>
+               <div class="select-wrapper">
+                  <select class="custom-select" id="count-select" name="count" required aria-label="Image Count">
+                     <option value="" selected disabled>Image Count</option>
+                     <option value="1">1 Image</option>
+                     <option value="2">2 Images</option>
+                     <option value="3">3 Images</option>
+                     <option value="4">4 Images</option>
+                  </select>
+               </div> 
 
-      </form>
+               <div class="select-wrapper">
+                  <select class="custom-select" id="ratio-select" name="ratio" required aria-label="Aspect Ratio">
+                     <option value="" selected disabled>Aspect Ratio</option>
+                     <option value="1/1">Square (1:1)</option>
+                     <option value="16/9">Landscape (16:9)</option>
+                     <option value="9/16">Portrait (9:16)</option>
+                  </select>
+               </div> 
+
+               <button type="submit" class="generate-btn" id="generate-btn">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>Generate</span>
+               </button>
+            </div>
+         </form>
+      </div>
+
+      <!-- New: results section -->
+      <section class="results" aria-live="polite" aria-busy="false">
+         <div id="gallery" class="gallery"></div>
+      </section>
    </div>
-   </div>
+
+   <!-- ... existing code ... -->
+   <!-- New: main script -->
+   <script src="script.js" defer></script>
 </body>
 </html>
